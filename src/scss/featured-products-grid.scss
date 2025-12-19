@@ -1,0 +1,38 @@
+/* Grid layout for Featured Products section */
+.featured-products__grid {
+  display: grid;
+  grid-template-columns: 1fr; // Mobile first: 1 column
+  gap: 20px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr); // Desktop: 2 columns
+  }
+}
+
+/* Section header */
+.featured-products__header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  .featured-products__title {
+    font-family: 'Gothic A1', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 42px;
+    margin-bottom: 10px;
+  }
+
+  .featured-products__description {
+    font-size: 16px;
+    line-height: 24px;
+    color: #555;
+  }
+}
+
+/* Empty state */
+.featured-products__empty {
+  text-align: center;
+  font-size: 16px;
+  color: #777;
+  padding: 40px 0;
+}
