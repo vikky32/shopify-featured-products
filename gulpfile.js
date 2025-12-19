@@ -1,23 +1,61 @@
 const gulp = require('gulp');
 const sass = require('gulp-sass')(require('sass'));
+const autoprefixer = require('gulp-autoprefixer');
 const cleanCSS = require('gulp-clean-css');
 const rename = require('gulp-rename');
 
 /**
- * Task: Compile SASS to minified CSS
- * Target: assets/section-featured-products.min.css
+ * Paths configuration
  */
-gulp.task('styles', function () {
-  return gulp.src('src/scss/section-featured-products.scss')
-    .pipe(sass().on('error', sass.logError))
-    .pipe(cleanCSS())
-    .pipe(rename({ suffix: '.min' }))
-    .pipe(gulp.dest('assets/'));
-});
+const paths = {
+  scss: {
+    src: 'src/scss/**/*.scss',
+    entry: 'src/scss/section-featured-products.scss',
+    dest: 'assets/'
+  },
+  js: {
+    src: 'src/js/**/*.js',
+    dest: 'assets/'
+  }
+};
 
 /**
- * Task: Watch for changes in SCSS files
+ * Task: Compile SCSS to minified CSS with autoprefixer
+ * Target: assets/section-featured-products.min.css
  */
-gulp.task('watch', function () {
-  gulp.watch('src/scss/**/*.scss', gulp.series('styles'));
-});
+function styles() {
+  return gulp.src(paths.scss.entry)
+    .pipe(sass().on('error', sass.logError))
+    .pipe(autoprefixer({
+      cascade: false,
+      grid: true
+    }))
+    .pipe(cleanCSS({ compatibility: 'ie11' }))
+    .pipe(rename({ suffix: '.min' }))
+    .pipe(gulp.dest(paths.scss.dest));
+}
+
+/**
+ * Task: Copy JavaScript files to assets
+ */
+function scripts() {
+  return gulp.src(paths.js.src)
+    .pipe(gulp.dest(paths.js.dest));
+}
+
+/**
+ * Task: Watch for changes in SCSS and JS files
+ */
+function watch() {
+  gulp.watch(paths.scss.src, styles);
+  gulp.watch(paths.js.src, scripts);
+}
+
+/**
+ * Export tasks
+ */
+exports.styles = styles;
+exports.scripts = scripts;
+exports.watch = watch;
+exports.build = gulp.parallel(styles, scripts);
+exports.default = gulp.parallel(styles, scripts);
