@@ -1,20 +1,23 @@
 {
   "name": "shopify-featured-products",
   "version": "1.0.0",
-  "description": "[![Build status](https://github.com/shopify/dawn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Shopify/dawn/actions/workflows/ci.yml?query=branch%3Amain)\r [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?color=informational)](/.github/CONTRIBUTING.md)",
+  "description": "Dawn theme with Featured Products section",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "gulp watch",
+    "build": "gulp styles"
   },
   "repository": {
     "type": "git",
     "url": "git@github.com-main:vikky32/shopify-featured-products.git"
   },
-  "keywords": [],
+  "keywords": ["shopify", "theme", "dawn", "featured-products"],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "gulp": "^5.0.1",
+    "gulp-autoprefixer": "^9.0.0",
     "gulp-clean-css": "^4.3.0",
     "gulp-rename": "^2.1.0",
     "gulp-sass": "^6.0.1",
