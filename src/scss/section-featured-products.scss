@@ -3,11 +3,6 @@
   Imports all component styles
 */
 
-.section-featured-products {
-  padding-top: 64px;
-  padding-bottom: 64px;
-}
-
 /* Import components */
 @import 'components/featured-products-grid';
 @import 'components/product-card';
