@@ -25,27 +25,13 @@
     background-color: #f4f4f4;
     overflow: hidden;
     position: relative;
-    border:3px solid red;
-
-    > .product-card__image {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover; 
-    object-position: center;
-    display: block;
-    transition: transform 0.5s ease;
-
-    &:hover {
-      transform: scale(1.05);
-    }
-  }
   }
 
   
   &__image {
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover; 
+    object-fit: contain;
     object-position: center;
     display: block;
     transition: transform 0.5s ease;
@@ -122,8 +108,8 @@
 
     &:hover {
       opacity: 0.8;
-      background: color.adjust($button-bg, $lightness: -5%);
-      border-color: color.adjust($button-bg, $lightness: -5%);
+      background: darken($button-bg, 5%);
+      border-color: darken($button-bg, 5%);
     }
 
     &:disabled {
