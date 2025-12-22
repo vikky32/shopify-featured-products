@@ -1,6 +1,3 @@
-@use "sass:color";
-@use 'variables' as *;
-
 .product-card {
   display: flex;
   flex-direction: column;
@@ -28,6 +25,7 @@
     background-color: #f4f4f4;
     overflow: hidden;
     position: relative;
+    border:3px solid red;
 
     > .product-card__image {
     width: 100% !important;
