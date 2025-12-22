@@ -232,6 +232,19 @@
       "settings": {
         "title": "Featured Products",
         "description": "",
+        "collection": "cosmetic-test-items",
+        "products_count": 4,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "featured_products_custom_idJqja": {
+      "type": "featured-products-custom",
+      "disabled": true,
+      "name": "Featured Products",
+      "settings": {
+        "title": "Featured Products",
+        "description": "",
         "collection": "",
         "products_count": 4,
         "padding_top": 64,
@@ -246,6 +259,7 @@
     "collage",
     "video",
     "multicolumn",
-    "featured_products_custom_nTN3MY"
+    "featured_products_custom_nTN3MY",
+    "featured_products_custom_idJqja"
   ]
 }
