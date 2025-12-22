@@ -5,26 +5,34 @@
 {% endcomment %}
 
 <div class="product-card" data-product-id="{{ product.id }}">
-  <a href="{{ product.url }}" class="product-card__link">
-    <div
-      class="product-card__image-wrapper"
-      {% if product.featured_image %}
-        style="background-image: url('{{ product.featured_image | image_url: width: 600 }}');"
-      {% endif %}
-      role="img"
-      aria-label="{{ product.featured_image.alt | escape }}"
-    ></div>
+  <a href="{{ product.url }}" class="product-card__link" aria-label="{{ product.title | escape }}">
+    <div class="product-card__image-wrapper">
+      {%- if product.featured_image != blank -%}
+        <img
+          class="product-card__image"
+          src="{{ product.featured_image | img_url: '700x' }}"
+          alt="{{ product.featured_image.alt | escape }}"
+          loading="lazy"
+          width="520"
+          height="340"
+        >
+      {%- else -%}
+        <div class="product-card__placeholder">
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        </div>
+      {%- endif -%}
+    </div>
   </a>
 
   <div class="product-card__info">
     <h3 class="product-card__title">
-      <a href="{{ product.url }}">{{ product.title }}</a>
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
     </h3>
 
-    {% comment %} Product form for Add to Cart {% endcomment %}
-    <product-form class="product-card__form">
-      {% form 'product', product %}
+    <div class="product-card__form">
+      {%- form 'product', product, id: null, class: 'js-product-form' -%}
         <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
         <button
           type="submit"
           name="add"
@@ -33,9 +41,15 @@
             disabled
           {% endunless %}
         >
-          {{ 'products.product.add_to_cart' | t }}
+          <span>
+            {%- if product.selected_or_first_available_variant.available -%}
+              {{ 'products.product.add_to_cart' | t }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </span>
         </button>
-      {% endform %}
-    </product-form>
+      {%- endform -%}
+    </div>
   </div>
 </div>
