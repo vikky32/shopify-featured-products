@@ -1,6 +1,6 @@
 const gulp = require('gulp');
 const sass = require('gulp-sass')(require('sass'));
-const autoprefixer = require('gulp-autoprefixer');
+const { default: autoprefixer } = require('gulp-autoprefixer');
 const cleanCSS = require('gulp-clean-css');
 const rename = require('gulp-rename');
 
@@ -11,12 +11,12 @@ const paths = {
   scss: {
     src: 'src/scss/**/*.scss',
     entry: 'src/scss/section-featured-products.scss',
-    dest: 'assets/'
+    dest: 'assets/',
   },
   js: {
     src: 'src/js/**/*.js',
-    dest: 'assets/'
-  }
+    dest: 'assets/',
+  },
 };
 
 /**
@@ -24,12 +24,15 @@ const paths = {
  * Target: assets/section-featured-products.min.css
  */
 function styles() {
-  return gulp.src(paths.scss.entry)
+  return gulp
+    .src(paths.scss.entry)
     .pipe(sass().on('error', sass.logError))
-    .pipe(autoprefixer({
-      cascade: false,
-      grid: true
-    }))
+    .pipe(
+      autoprefixer({
+        cascade: false,
+        grid: true,
+      })
+    )
     .pipe(cleanCSS({ compatibility: 'ie11' }))
     .pipe(rename({ suffix: '.min' }))
     .pipe(gulp.dest(paths.scss.dest));
@@ -39,8 +42,7 @@ function styles() {
  * Task: Copy JavaScript files to assets
  */
 function scripts() {
-  return gulp.src(paths.js.src)
-    .pipe(gulp.dest(paths.js.dest));
+  return gulp.src(paths.js.src).pipe(gulp.dest(paths.js.dest));
 }
 
 /**

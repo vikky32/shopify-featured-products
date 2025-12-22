@@ -1,48 +1,65 @@
 {{ 'section-featured-products.min.css' | asset_url | stylesheet_tag }}
 {{ 'section-featured-products.js' | asset_url | script_tag }}
 
-<div class="section-featured-products">
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="section-featured-products section-{{ section.id }}-padding">
   <div class="featured-products page-width">
-      
-      {%- comment -%} Render section header if title or description is set {%- endcomment -%}
-      {%- if section.settings.title != blank or section.settings.description != blank -%}
-        <div class="featured-products__header">
-          {%- if section.settings.title != blank -%}
-            <h2 class="featured-products__title">{{ section.settings.title }}</h2>
-          {%- endif -%}
-
-          {%- if section.settings.description != blank -%}
-            <div class="featured-products__description rte">{{ section.settings.description }}</div>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-
-      {%- comment -%} Render products from selected collection {%- endcomment -%}
-      {%- if section.settings.collection != blank -%}
-        {%- assign collection = collections[section.settings.collection] -%}
-        {%- assign products_to_show = section.settings.products_count -%}
-
-        {%- if collection.products.size > 0 -%}
-          <div class="featured-products__grid">
-            {%- assign displayed_count = 0 -%}
-            {%- for product in collection.products -%}
-              {%- comment -%} Skip products already in the cart {%- endcomment -%}
-              {%- unless cart.items | map: 'product_id' | contains: product.id -%}
-                {% render 'custom-product-card', product: product, lazy_load: true %}
-                {%- assign displayed_count = displayed_count | plus: 1 -%}
-              {%- endunless -%}
-              {%- if displayed_count >= products_to_show -%}
-                {%- break -%}
-              {%- endif -%}
-            {%- endfor -%}
-          </div>
-        {%- else -%}
-          <div class="featured-products__empty"><p>No products found in this collection.</p></div>
+    {%- if section.settings.title != blank or section.settings.description != blank -%}
+      <div class="featured-products__header">
+        {%- if section.settings.title != blank -%}
+          <h2 class="featured-products__title">{{ section.settings.title }}</h2>
         {%- endif -%}
 
+        {%- if section.settings.description != blank -%}
+          <div class="featured-products__description rte">{{ section.settings.description }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.collection != blank -%}
+      {%- assign collection = collections[section.settings.collection] -%}
+      {%- assign products_to_show = section.settings.products_count -%}
+
+      {%- if collection.products.size > 0 -%}
+        <div class="featured-products__grid">
+          {%- assign cart_product_ids = cart.items | map: 'product_id' -%}
+          {%- assign displayed_count = 0 -%}
+
+          {%- for product in collection.products -%}
+            {%- unless cart_product_ids contains product.id -%}
+              {% render 'custom-product-card', product: product, lazy_load: true %}
+              {%- assign displayed_count = displayed_count | plus: 1 -%}
+            {%- endunless -%}
+
+            {%- if displayed_count >= products_to_show -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if displayed_count == 0 -%}
+            <div class="featured-products__empty"><p>Все товары из этой коллекции уже в корзине.</p></div>
+          {%- endif -%}
+        </div>
       {%- else -%}
-        <div class="featured-products__empty"><p>Please select a collection in theme customizer.</p></div>
+        <div class="featured-products__empty"><p>No products found in this collection.</p></div>
       {%- endif -%}
+
+    {%- else -%}
+      <div class="featured-products__empty"><p>Please select a collection in theme customizer.</p></div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -54,18 +71,36 @@
     { "type": "text", "id": "title", "label": "Heading", "default": "Featured Products" },
     { "type": "richtext", "id": "description", "label": "Description" },
     { "type": "collection", "id": "collection", "label": "Collection" },
-    { "type": "range", "id": "products_count", "min": 2, "max": 12, "step": 1, "default": 4, "label": "Number of products to show" },
-    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 64 },
-    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 64 }
+    {
+      "type": "range",
+      "id": "products_count",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "Number of products to show"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
   ],
   "presets": [{ "name": "Featured Products" }]
 }
 {% endschema %}
-
-{% stylesheet %}
-/* Section padding based on settings */
-.section-featured-products {
-  padding-top: {{ section.settings.padding_top }}px;
-  padding-bottom: {{ section.settings.padding_bottom }}px;
-}
-{% endstylesheet %}

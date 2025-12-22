@@ -3,6 +3,8 @@
   Imports all component styles
 */
 
+@import 'variables';
+
 /* Import components */
-@import 'components/featured-products-grid';
-@import 'components/product-card';
+@import 'featured-products-grid';
+@import 'product-card';
