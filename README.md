@@ -1,16 +1,46 @@
-# Shopify Featured Products Section
+# Custom Featured Products Section for Shopify
 
-Custom section for Shopify Dawn theme developed with SASS, Gulp, and Web Components.
+A custom Shopify section that displays a featured collection of products with a unique filter: products already in the cart are automatically hidden.
 
 ## Tech Stack
-- **Liquid**: Shopify theme templating.
-- **SASS/SCSS**: Styles with BEM methodology.
-- **Gulp**: Task runner for SASS compilation and minification.
-- **JavaScript (Web Components)**: AJAX "Add to Cart" and Section Rendering API.
+- **Liquid**: Section logic and product filtering.
+- **SCSS**: Modular styling using BEM methodology.
+- **Gulp**: For compiling SCSS and minifying assets.
+- **Shopify CLI**: Development and theme synchronization.
 
-## Local Development
+## Getting Started
 
-1. **Clone the repository:**
-   ```bash
+### Prerequisites
+- Node.js installed
+- Shopify CLI installed
+
+### Installation & Development
+1. Clone the repository:
+  ```bash
    git clone <your-repo-url>
-   cd shopify-featured-products
+   cd <your-repo-folder>
+```
+2. Install dependencies:
+```bash
+npm install
+```
+
+Start the CSS compiler in watch mode:
+```bash
+npx gulp watch
+```
+4.In a separate terminal, start Shopify development server:
+```bash
+shopify theme dev
+```
+
+## Usage
+
+Open your Shopify store in the browser while the dev server is running.
+
+Customize the featured products collection via Shopify Theme Editor.
+
+Any product already in the cart will be automatically hidden from the featured list.
+
+## License
+This project is open-source and free to use for personal or commercial Shopify development.
