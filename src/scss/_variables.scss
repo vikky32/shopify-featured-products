@@ -1,11 +1,9 @@
 // ==========================================
 // Colors
 // ==========================================
-$color-primary: #464B90;        // Add to Cart button
-$color-text-dark: #333333;      // Product title
-$color-text: #656874;           // Secondary text
+$color-primary: #464B90;    // Button background
+$color-text-title: #656874; // Product title color from design
 $color-white: #ffffff;
-$color-bg-section: #ececec;
 
 // ==========================================
 // Typography
@@ -16,33 +14,27 @@ $font-family-base: 'Gothic A1', sans-serif;
 $product-title-font-size: 22px;
 $product-title-line-height: 42px;
 $product-title-font-weight: 700;
-$product-title-letter-spacing: 0;
-$product-title-text-align: center;
 
 // ==========================================
 // Button – Add to Cart
 // ==========================================
 $button-width: 285px;
 $button-height: 62px;
-
 $button-bg: $color-primary;
-$button-border-color: $color-primary;
-$button-border-width: 1px;
-
 $button-radius: 40px;
 $button-font-size: 16px;
-$button-font-weight: 500;
+$button-font-weight: 400;
 $button-text-color: $color-white;
 
 // ==========================================
 // Spacing
 // ==========================================
-$spacing-sm: 16px;
-$spacing-md: 24px;
-$spacing-lg: 32px;
+$spacing-image-to-info: 30px;
+$spacing-title-to-button: 11px;
 
 // ==========================================
 // Breakpoints
 // ==========================================
+$breakpoint-mobile: 749px;
 $breakpoint-tablet: 750px;
 $breakpoint-desktop: 990px;
