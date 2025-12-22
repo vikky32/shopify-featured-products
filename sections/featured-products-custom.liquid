@@ -1,5 +1,5 @@
 {{ 'section-featured-products.min.css' | asset_url | stylesheet_tag }}
-{{ 'section-featured-products.js' | asset_url | script_tag }}
+<script src="{{ 'section-featured-products.js' | asset_url }}" defer></script>
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -65,7 +65,7 @@
 
 {% schema %}
 {
-  "name": "Featured Products",
+  "name": "Custom Featured Products",
   "tag": "section",
   "settings": [
     { "type": "text", "id": "title", "label": "Heading", "default": "Featured Products" },
